@@ -1,0 +1,7 @@
+TERM sent to process group 2974362 (git merge running: 1)
+sync exit: 143
+sync stdout: big: synced 2ab2f3a9..eec0bb3b
+HEAD==origin/main: yes
+dirty paths: 0
+--- next sync with $WORKTREE:
+big: already current

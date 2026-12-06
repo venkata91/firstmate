@@ -1,0 +1,14 @@
+## S3 adversarial: real hand edit on default branch (HEAD==ORIG_HEAD, upstream ahead)
+ M a.txt
+realedit: STUCK: on branch main with uncommitted changes, 1 commits behind origin/main - needs attention
+a.txt still holds edit: 1
+
+## S3b adversarial: upstream content in b.txt but a.txt edited differently
+mixed: STUCK: on branch main with uncommitted changes, 1 commits behind origin/main - needs attention
+
+## S4 CRLF checkout: cut-off file holds a CRLF prefix of its checkout form
+ M a.txt
+?? b.txt
+crlf: STUCK: interrupted fast-forward on main: the working tree looks like a cut-off fast-forward to 93cfac9, 1 commits behind origin/main - check git status and git diff, then finish it with: git -C $LAB/h2/projects/crlf reset --hard 93cfac9ccf1678d0b73b0c4f1a3381f36142bba1
+crlf: already current
+dirty after reset: 0

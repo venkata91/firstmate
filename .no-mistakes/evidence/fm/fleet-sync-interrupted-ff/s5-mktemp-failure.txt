@@ -1,0 +1,13 @@
+## S5 whole-fleet sync with TMPDIR pointing at a missing dir (mktemp fails)
+-- fixed script:
+alpha: skipped: fast-forward failed
+beta: skipped: fast-forward failed
+exit: 0
+-- base script:
+alpha: synced 1037074..d719a9b
+beta: synced 1037074..d719a9b
+exit: 0
+-- pre-fix script (e9dfd03f, before merge_output init):
+mktemp: failed to create file via template ‘$LAB/nope/fm-fleet-sync-ff.XXXXXX’: No such file or directory
+$LAB/pre/bin/fm-fleet-sync.sh: line 548: merge_output: unbound variable
+exit: 1
