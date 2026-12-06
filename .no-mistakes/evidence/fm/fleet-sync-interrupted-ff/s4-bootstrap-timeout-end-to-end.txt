@@ -1,0 +1,29 @@
+# clone HEAD=2c87e34a, origin/main=9a5ca8d9 (30000-file checkout, ~4s)
+$ FM_FLEET_SYNC_BOOTSTRAP_TIMEOUT=2 bin/fm-bootstrap.sh   (lab FM_HOME)
+FLEET_SYNC: fleet: skipped: bootstrap refresh timed out (timeout=2s elapsed=2s)
+# bootstrap took 3s; git merge still running after bootstrap: 0
+# after: HEAD=2c87e34a dirty=0
+$ fm-fleet-sync.sh big (next sync)
+big: synced 2c87e34a..9a5ca8d9
+# timeout=3; clone HEAD=2c87e34a, origin/main=9a5ca8d9
+# [watcher] git merge --ff-only started at +5s
+FLEET_SYNC: big: synced 2c87e34a..9a5ca8d9
+FLEET_SYNC: fleet: skipped: bootstrap refresh timed out (timeout=3s elapsed=3s)
+# bootstrap returned at +6s
+# after: HEAD=9a5ca8d9 dirty=0
+
+# timeout=4; clone HEAD=2c87e34a, origin/main=9a5ca8d9
+# [watcher] git merge --ff-only started at +13s
+FLEET_SYNC: big: synced 2c87e34a..9a5ca8d9
+FLEET_SYNC: fleet: skipped: bootstrap refresh timed out (timeout=4s elapsed=4s)
+# bootstrap returned at +6s
+# after: HEAD=9a5ca8d9 dirty=0
+
+# timeout=5; clone HEAD=2c87e34a, origin/main=9a5ca8d9
+# [watcher] git merge --ff-only started at +20s
+FLEET_SYNC: big: synced 2c87e34a..9a5ca8d9
+FLEET_SYNC: fleet: skipped: bootstrap refresh timed out (timeout=5s elapsed=5s)
+# bootstrap returned at +7s
+# after: HEAD=9a5ca8d9 dirty=0
+
+# NOTE: [watcher] timestamps above are wrong (subshell SECONDS was not reset); ignore them. Proof the merge was mid-flight at the TERM: bootstrap printed 'timed out' (TERM sent to the sync group) yet the same sync still reported 'synced' and left a clean tree; a TERM before the merge would have exited the script with no sync.

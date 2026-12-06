@@ -1,0 +1,15 @@
+# reproduce a real interrupted fast-forward with the base script, then add real work on top
+TERM sent to process group -629818 while merge running; files checked out so far: 11561/30000
+fleet-sync exit=143
+stdout: 
+after: HEAD=2c87e34a files=11592 dirty_entries=11592
+# variant A: an untracked notes file the captain wrote
+$ fixed fm-fleet-sync.sh big
+big: STUCK: on branch main with uncommitted changes, 2 commits behind origin/main - needs attention
+# variant B: a hand edit to tracked file.txt
+$ fixed fm-fleet-sync.sh big
+big: STUCK: on branch main with uncommitted changes, 2 commits behind origin/main - needs attention
+# work preserved: notes gone only because the test removed it; file.txt tail: hand edit; HEAD=2c87e34a
+# variant C: a staged change
+$ fixed fm-fleet-sync.sh big
+big: STUCK: on branch main with uncommitted changes, 2 commits behind origin/main - needs attention

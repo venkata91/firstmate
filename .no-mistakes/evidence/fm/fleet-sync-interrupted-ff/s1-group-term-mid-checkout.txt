@@ -1,0 +1,13 @@
+=== BASELINE (base fa9858c8 bin/fm-fleet-sync.sh) ===
+clone HEAD=2c87e34a origin/main=e5d534a3
+TERM sent to process group -602572 while merge running; files checked out so far: 7952/30000
+fleet-sync exit=143
+stdout: 
+after: HEAD=2c87e34a files=7968 dirty_entries=7968
+
+=== FIX (e9dfd03f bin/fm-fleet-sync.sh) ===
+clone HEAD=2c87e34a origin/main=e5d534a3
+TERM sent to process group -608832 while merge running; files checked out so far: 11817/30000
+fleet-sync exit=143
+stdout: big: synced 2c87e34a..e5d534a3
+after: HEAD=e5d534a3 files=30000 dirty_entries=0
